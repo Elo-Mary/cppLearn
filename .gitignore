@@ -1,32 +1,113 @@
-# Prerequisites
-*.d
+# =========================
+# 通用 C/C++ 忽略规则
+# =========================
 
-# Compiled Object files
+# 依赖 / 中间文件
+*.d
 *.slo
 *.lo
 *.o
 *.obj
 
-# Precompiled Headers
+# 预编译头
 *.gch
 *.pch
 
-# Compiled Dynamic libraries
+# 动态/静态 库
 *.so
 *.dylib
 *.dll
-
-# Fortran module files
-*.mod
-*.smod
-
-# Compiled Static libraries
 *.lai
 *.la
 *.a
 *.lib
 
-# Executables
+# 可执行与包
 *.exe
 *.out
 *.app
+
+# Fortran（如果无用可保留）
+*.mod
+*.smod
+
+# =========================
+# Visual Studio / VS2022
+# =========================
+
+# Visual Studio 的本地设置、数据库与缓存
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sdf
+*.cache
+*.pdb
+*.ipch
+*.VC.db
+*.VC.opendb
+
+# 常见构建输出目录（可能出现在仓库任意子目录）
+[Bb]in/
+[Oo]bj/
+Debug/
+Release/
+x64/
+x86/
+ARM/
+ARM64/
+[Ll]og/
+
+# 构建临时/中间文件
+*.tlog
+*.idb
+*.ilk
+*.tmp
+*.log
+*.lastbuildstate
+*.unsuccessfulbuild
+*.tlist
+*.lastbuildunit
+
+# Visual Studio 资源/备份/其他
+*.aps
+*.manifest
+*.res
+*.sbr
+*.ncb
+*.opendb
+*.db
+*.bak
+
+# =========================
+# CMake（如果你有使用）
+# =========================
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+CTestTestfile.cmake
+CMakeScripts/
+cmake-build-*/
+
+# =========================
+# 其他通用 / 系统 文件
+# =========================
+# 压缩包、临时文档
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+
+# 编辑器/系统产生的临时文件
+Thumbs.db
+Desktop.ini
+~$*
+*.swp
+*.swo
+
+# 任意临时笔记（可选）
+*.tmp.txt
+*.todo.txt
