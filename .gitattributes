@@ -1,0 +1,43 @@
+# 统一所有文本文件的换行符为 LF，在 Windows 上会自动转换为 CRLF
+* text=auto
+
+# 明确指定常见语言文件类型为文本文件（确保它们受换行符规则控制）
+*.c     text
+*.cpp   text
+*.h     text
+*.hpp   text
+*.py    text
+*.java  text
+*.cs    text
+*.js    text
+*.ts    text
+*.html  text
+*.css   text
+*.json  text
+*.xml   text
+*.md    text
+*.txt   text
+
+# 对于 Windows 专用的脚本文件，强制使用 CRLF
+*.bat   text eol=crlf
+*.cmd   text eol=crlf
+
+# 对于 Linux/Unix 脚本文件，强制使用 LF
+*.sh    text eol=lf
+
+# 二进制文件不做任何处理（防止损坏）
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.pdf   binary
+*.zip   binary
+*.exe   binary
+*.dll   binary
+*.so    binary
+*.lib   binary
+*.pdb   binary
+*.mp3   binary
+*.mp4   binary
+*.avi   binary
