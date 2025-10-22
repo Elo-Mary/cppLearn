@@ -6,7 +6,7 @@
 
 namespace my
 {
-	template<class T>//模板  声明与定义不能分离到两个文件.h .cpp
+	template<class T>//模板  声明与定义不要分离到两个文件.h .cpp
 	class vector
 	{
 	public:
