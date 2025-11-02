@@ -105,6 +105,6 @@ int main()
 {
 	//test_u_set_map();
 	//test_op();
-	TestHT2();
+	hash_bucket::TestHT2();
 	return 0;
 }
