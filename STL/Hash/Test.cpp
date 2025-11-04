@@ -25,6 +25,21 @@ void test_u_set_map()
 		std::cout << k << ":" << v << std::endl;
 	}
 	std::cout << std::endl;
+
+
+	//https://legacy.cplusplus.com/reference/unordered_set/unordered_set/
+
+	std::cout << dict.bucket_count() << std::endl; //查看哈希表有多少个桶
+	std::cout << dict.max_bucket_count() << std::endl;
+	std::cout << dict.bucket_size(1) << std::endl; //查看某一个序号的桶有几个数据
+	std::cout << dict.bucket("test") << std::endl; //查找指定数据在哪个桶
+
+	std::cout << dict.load_factor() << std::endl; //查看当前负载因子
+	std::cout << dict.max_load_factor() << std::endl; //查看最大负载因子
+
+	//dict.reserve(100); //手动强制扩容，与负载因子有关，如果传入小值则无效
+	//dict.rehash(100); //不考虑负载因子，传入小值可能有影响也可能无影响，该接口意义不如reserve
+	// 上面两个接口的具体差异需查看文档
 }
 
 int test_op()
@@ -103,8 +118,8 @@ int test_op()
 
 int main()
 {
-	//test_u_set_map();
+	test_u_set_map();
 	//test_op();
-	hash_bucket::TestHT2();
+	//hash_bucket::TestHT2();
 	return 0;
 }
