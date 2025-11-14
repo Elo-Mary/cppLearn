@@ -23,6 +23,13 @@ namespace my
 			, _prev(nullptr)
 		{
 		}
+		template <class... Args>
+		list_node(Args&&... args)
+			: _next(nullptr)
+			, _prev(nullptr)
+			, _data(std::forward<Args>(args)...)
+		{
+		}
 	};
 
 	template<class T, class Ref, class Ptr>
@@ -161,19 +168,18 @@ namespace my
 			_size = 0;
 		}
 
-		//void push_back(const T& x)
+		//template<class X>
+		//void push_back(X&& x)		//不支持{}隐式类型转换
 		//{
-		//	insert(end(), x);
+		//	insert(end(), std::forward<X>(x));
 		//}
-		//void push_back(T&& x)//这里不是万能引用，因为不是函数模板
-		//{
-		//	insert(end(), move(x));
-		//}
-		//T是list实例化的，不是该函数实例化的
-		template<class X>
-		void push_back(X&& x)
+		void push_back(T&& x)
 		{
-			insert(end(), forward<X>(x));
+			insert(end(), move(x));
+		}
+		void push_back(const T& x)
+		{
+			insert(end(), x);
 		}
 
 		void push_front(const T& x)
@@ -190,10 +196,11 @@ namespace my
 			erase(begin());
 		}
 
-		//iterator insert(iterator pos, const T& val)
+		//template<class X>
+		//iterator insert(iterator pos, X&& val)		//不支持{}隐式类型转换
 		//{
 		//	Node* cur = pos._node;
-		//	Node* newNode = new Node(val);
+		//	Node* newNode = new Node(forward<X>(val));
 		//	newNode->_next = cur;
 		//	newNode->_prev = cur->_prev;
 		//	cur->_prev->_next = newNode;
@@ -201,28 +208,46 @@ namespace my
 		//	++_size;
 		//	return iterator(newNode);
 		//}
-		//iterator insert(iterator pos, T&& val)
-		//{
-		//	Node* cur = pos._node;
-		//	Node* newNode = new Node(move(val));
-		//	newNode->_next = cur;
-		//	newNode->_prev = cur->_prev;
-		//	cur->_prev->_next = newNode;
-		//	cur->_prev = newNode;
-		//	++_size;
-		//	return iterator(newNode);
-		//}
-		template<class X>
-		iterator insert(iterator pos, X&& val)
+		iterator insert(iterator pos, const T& val)
 		{
 			Node* cur = pos._node;
-			Node* newNode = new Node(forward<X>(val));
+			Node* newNode = new Node(val);
 			newNode->_next = cur;
 			newNode->_prev = cur->_prev;
 			cur->_prev->_next = newNode;
 			cur->_prev = newNode;
 			++_size;
 			return iterator(newNode);
+		}
+		iterator insert(iterator pos, T&& val)
+		{
+			Node* cur = pos._node;
+			Node* newNode = new Node(move(val));
+			newNode->_next = cur;
+			newNode->_prev = cur->_prev;
+			cur->_prev->_next = newNode;
+			cur->_prev = newNode;
+			++_size;
+			return iterator(newNode);
+		}
+
+		template <class... Args>
+		iterator emplace(iterator pos, Args&&... args)
+		{
+			Node* cur = pos._node;
+			Node* newNode = new Node(std::forward<Args>(args)...);
+			newNode->_next = cur;
+			newNode->_prev = cur->_prev;
+			cur->_prev->_next = newNode;
+			cur->_prev = newNode;
+			++_size;
+			return iterator(newNode);
+		}
+
+		template <class... Args>
+		void emplace_back(Args&&... args)
+		{
+			emplace(end(), std::forward<Args>(args)...);
 		}
 
 		iterator erase(iterator pos)

@@ -21,6 +21,9 @@
     <ClCompile Include="右值引用和移动语义.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
+    <ClCompile Include="可变参数模板.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="list.h">
