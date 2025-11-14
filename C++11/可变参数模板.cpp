@@ -300,8 +300,8 @@ void test34()
 	cout << "*********************************" << endl;
 }
 
-//int main()
-//{
-//	test34();
-//	return 0;
-//}
+int main()
+{
+	test34();
+	return 0;
+}
