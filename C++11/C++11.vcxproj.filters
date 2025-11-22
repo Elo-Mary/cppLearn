@@ -24,9 +24,21 @@
     <ClCompile Include="可变参数模板.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
+    <ClCompile Include="新的类功能.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="lambda.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="包装器.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="list.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="mystring.h">
       <Filter>头文件</Filter>
     </ClInclude>
   </ItemGroup>

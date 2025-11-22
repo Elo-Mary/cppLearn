@@ -128,12 +128,16 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="lambda.cpp" />
     <ClCompile Include="列表初始化.cpp" />
+    <ClCompile Include="包装器.cpp" />
     <ClCompile Include="可变参数模板.cpp" />
     <ClCompile Include="右值引用和移动语义.cpp" />
+    <ClCompile Include="新的类功能.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="list.h" />
+    <ClInclude Include="mystring.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
